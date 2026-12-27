@@ -25,4 +25,4 @@ Both patterns have a row tracker, charts, a yarn calculator for your own gauge a
 
 Idea, direction and endless rounds of "no, not like that" by me. Code written with [Claude](https://claude.ai).
 
-Personal knitting: yes please. Selling the patterns: no. The handmade things are at [LuczaDesign on Etsy](https://www.etsy.com/shop/LuczaDesign).
+Personal knitting: yes please. Selling the patterns: no. The handmade things are on Instagram, [@lucza.design](https://www.instagram.com/lucza.design/).
