@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star &amp; Tulip Scarf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday craft tool, warm and exact, beginner friendly
+   IDEA a knitter's chart folder: the whole scarf laid flat, with a ruler on your current row and a yarn map
+   PICTURE the scarf laid flat tip to tip, white cord frame, star and tulips on plain red, with a live "you are here" line
+   COLOUR folk red #b0182c and wool white #fbf7f0 on white (night: deep red-black), ink near black
+   TYPE Familjen Grotesk for titles and big numbers, Inter for text
+   LAYOUT title and figures, then the strip full width, then tracker (round left, zoom chart right); stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#1f1416,#f5ece8);--mut:light-dark(#6d5b5d,#bba8a8);--red:#b0182c;--redt:light-dark(#a3152a,#ff7385);--wool:#fbf7f0;--panel:light-dark(#fbf2f0,#22110f);--line:light-dark(#ecdcd9,#3b2327);--chip:light-dark(#e9d6d3,#4a2a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Familjen Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);color:var(--redt);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.sub{color:var(--mut);margin-top:10px;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px}
+.fig1 .big{font-size:clamp(26px,3vw,36px);color:var(--ink);white-space:nowrap}
+.fig1 span{display:block;color:var(--mut);font-size:14px}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;padding-top:18px;font-size:15px}
+.nav a{color:var(--redt);flex:none;text-decoration:none;font-weight:600;padding:8px 0}
+.strip{background:var(--panel);border-block:1px solid var(--line)}
+.mapband{background:#24161a;color:#e9dcd8}
+.mapband .layerlab,.mapband .maplab{color:#cdbbb8}
+.mapband .maplab div{border-left-color:#4a3236}
+.mapbox{position:relative}
+.map{display:block;width:100%;height:120px;cursor:pointer;image-rendering:pixelated}
+.maplab{display:flex;font-size:13px;color:var(--mut);margin-top:6px}
+.maplab div{border-left:1px solid var(--line);padding-left:6px;white-space:nowrap;overflow:hidden}
+.layerlab{font-size:13px;color:var(--mut);margin:4px 0}
+.trk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.rnd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rnd .big{font-size:clamp(56px,8vw,88px);color:var(--redt)}
+.rnd .of{color:var(--mut);font-size:18px}
+.sec{font-weight:600;font-size:18px;margin:6px 0 2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;background:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.tag.act{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.ndl{margin:12px 0}
+.ndl b{display:block;font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.c{display:inline-flex;align-items:center;gap:4px;min-width:34px;height:32px;padding:0 8px;border-radius:6px;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;justify-content:center;border:1px solid transparent}
+.c.r{background:var(--red);color:#fff}
+.c.w{background:var(--wool);color:#3a1a1f;border-color:var(--chip)}
+.c.s{outline:2px dashed var(--ink);outline-offset:1px}
+.c small{font-weight:500;font-size:12px;opacity:.9}
+.notes{margin:10px 0 0;padding-left:18px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);color:#fff;border-color:var(--red)}
+button:hover{border-color:var(--redt)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+.jump{display:flex;gap:8px;align-items:center}
+input[type=number]{font:16px Inter,sans-serif;width:6.5em;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.zoom canvas{display:block;width:100%;image-rendering:pixelated}
+.cap{font-size:13px;color:var(--mut);margin-top:6px}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.field label{font-size:15px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.res .big{font-size:28px;white-space:nowrap}
+.res span{display:block;color:var(--mut);font-size:14px}
+.warn{color:var(--redt);font-weight:600;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.chart{overflow-x:auto}
+.chart canvas{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card p{margin:0}
+.words{font-size:16px;margin:10px 0 0;max-width:none}
+.c.sl{background:transparent;color:var(--ink);border:2px dashed var(--mut)}
+.c.s{border:2px dashed var(--ink);outline:none}
+.cycle{width:100%;max-width:560px;height:auto;display:block}
+.rules{padding-left:22px;margin:0}
+.rules li{margin-bottom:12px;max-width:62ch}
+.yc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.ycrow{margin-top:6px;line-height:2.1}
+.yc .c{height:26px;font-size:13px}
+.ytab{margin-top:18px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input,.cb{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#b0182c}
+#z1{display:block;width:100%;image-rendering:pixelated}
+.how{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0;max-width:none}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:8px 0 24px}
+.vid{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+a.vid:hover{border-color:var(--redt)}
+a.vid b{color:var(--redt)}
+.vid b{display:block;font-size:17px;margin-bottom:4px}
+.vid span{display:block;font-size:15px;color:var(--mut)}
+.jmco{padding-left:22px;max-width:75ch}
+.jmco li{margin-bottom:8px}
+.pat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px}
+.pat ol{padding-left:22px;margin:0}
+.pat li{margin-bottom:10px;max-width:68ch}
+.k{font-weight:600;white-space:nowrap}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.trk,.calc,.pat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Star &amp; Tulip Scarf</h1>
+        <p class="sub">A Sophie-style neck scarf: plain red garter framed by a smooth white I-cord all the way around, with white motifs knitted right in, a Selbu star in the middle and Bereg tulips toward the tips.</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#start">The yarns</a><a href="#tracker">Row tracker</a><a href="#pattern">Step by step</a><a href="#skills">Videos</a><a href="#calculator">Calculator</a><a href="#charts">Charts</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>Start here: three balls</h2>
+    <div class="pat">
+      <div>
+        <svg class="cycle" viewBox="0 0 560 360" role="img" aria-label="Four rows of the scarf seen from the front, framed by a white cord on each side. Red and the main white hang on the right, the small white on the left. Front rows go right to left, back rows left to right.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+          <text x="280" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="var(--mut)">Seen from the front, start of every pair</text>
+          <rect x="128" y="36" width="304" height="60" fill="#fbf7f0" stroke="#d8c7c4"/>
+          <rect x="128" y="96" width="304" height="60" fill="#fbf7f0" stroke="#d8c7c4"/>
+          <rect x="128" y="156" width="304" height="60" fill="#b0182c"/>
+          <rect x="128" y="216" width="304" height="60" fill="#b0182c"/>
+          <rect x="100" y="32" width="28" height="248" rx="14" fill="#ffffff" stroke="#c9b8b5" stroke-width="2"/>
+          <rect x="432" y="32" width="28" height="248" rx="14" fill="#ffffff" stroke="#c9b8b5" stroke-width="2"/>
+          <g font-family="Inter, sans-serif" font-size="19" font-weight="600">
+            <text x="140" y="252" fill="#fbf7f0">Row 1, front</text>
+            <text x="140" y="192" fill="#fbf7f0">Row 2, back</text>
+            <text x="140" y="132" fill="#b0182c">Row 3, front</text>
+            <text x="140" y="72" fill="#b0182c">Row 4, back</text>
+          </g>
+          <path d="M418 246H290" stroke="#fbf7f0" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+          <path d="M290 186H418" stroke="#fbf7f0" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+          <path d="M418 126H290" stroke="#b0182c" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+          <path d="M290 66H418" stroke="#b0182c" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+          <path d="M460 250C490 254 500 274 506 290" stroke="#b0182c" stroke-width="4" fill="none"/>
+          <circle cx="512" cy="304" r="20" fill="#b0182c"/>
+          <path d="M460 230C500 220 510 200 512 186" stroke="#c9b8b5" stroke-width="4" fill="none"/>
+          <circle cx="512" cy="168" r="22" fill="#fbf7f0" stroke="#c9b8b5" stroke-width="2"/>
+          <path d="M100 190C70 200 56 240 52 280" stroke="#c9b8b5" stroke-width="3" fill="none"/>
+          <circle cx="50" cy="296" r="14" fill="#fbf7f0" stroke="#c9b8b5" stroke-width="2"/>
+          <g font-family="Inter, sans-serif" font-size="16" fill="var(--mut)">
+            <text x="20" y="336">Small white</text>
+            <text x="540" y="140" text-anchor="end">Main white</text>
+            <text x="540" y="348" text-anchor="end">Red</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <ol class="rules">
+          <li><b>Every pair of rows starts like the picture.</b> Seen from the front: red and the main white hang at the right end, the small white at the left end. Wind the small white from your white first, about <span class="k" data-k="smallM"></span>.</li>
+          <li><b>At the start of every row, the yarns you need are right there, behind the work.</b> The tracker shows them on every row under "Your yarns now".</li>
+          <li><b>One ball always waits at the far end, hanging toward you.</b> That is normal: it is resting. Leave it alone and slip the last 3 past it. After you turn it is behind the work again.</li>
+          <li><b>After the edge, cross the yarns:</b> lift the middle yarn up from under the white you just used, so no hole opens next to the edge.</li>
+          <li><b>End of every row: bring the middle yarn to the front, then slip the last 3 purlwise.</b> After you turn, it waits behind the work, ready.</li>
+          <li><b>Slipping in the middle:</b> the yarn stays on the back of the scarf, behind the needles on front rows, toward you on back rows.</li>
+          <li><b>Pin the front</b> on row 1. Garter looks the same on both sides.</li>
+        </ol>
+        <table class="ytab">
+          <thead><tr><th>Row</th><th>Edge</th><th>Middle</th><th>Resting</th></tr></thead>
+          <tbody>
+            <tr><td>Red pair, front</td><td>main white</td><td>red</td><td>small white, far end</td></tr>
+            <tr><td>Red pair, back</td><td>small white</td><td>red</td><td>main white, far end</td></tr>
+            <tr><td>White pair, front</td><td>main white</td><td>main white carries straight on</td><td>red at your start, small white at the far end</td></tr>
+            <tr><td>White pair, back</td><td>small white</td><td>main white</td><td>red, far end</td></tr>
+          </tbody>
+        </table>
+        <p class="cap">White pairs only happen inside a motif. Everywhere else every pair is red.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mapband" aria-label="The whole scarf, laid flat">
+  <div class="wrap mapbox">
+    <div class="layerlab">The whole scarf laid flat, tip to tip. Tap anywhere to jump there.</div>
+    <canvas id="map1" class="map"></canvas>
+    <div class="maplab" id="maplab"></div>
+  </div>
+</section>
+
+<section class="band" id="tracker">
+  <div class="wrap trk">
+    <div>
+      <div class="rnd"><span class="big" id="rnum">1</span><span class="of" id="rof">of 426 rows</span></div>
+      <div class="sec" id="rsec"></div>
+      <div class="bar"><i id="rbar"></i></div>
+      <div class="tags" id="rtags"></div>
+      <div class="yc" id="yc"></div>
+      <div class="ndl"><b>This row, in order</b><div class="chips" id="n1"></div><p class="words" id="w1"></p></div>
+      <p class="how">Solid chips: knit. Dashed chips: slip purlwise, they keep their colour from below. The white chips at both ends are the cords.</p>
+      <ul class="notes" id="rnotes"></ul>
+      <div class="btns">
+        <button id="prev">Previous row</button>
+        <button class="main" id="next">Row done, next</button>
+        <span class="jump"><input type="number" id="jumpto" min="1" aria-label="Go to row"><button id="go">Go</button></span>
+        <button id="copy">Copy row</button>
+      </div>
+      <div class="cap" id="copied" aria-live="polite"></div>
+    </div>
+    <div>
+      <canvas id="z1"></canvas>
+      <p class="cap">How your scarf will look around this spot. Each line is one pair of rows, your pair is outlined, faded pairs are done. Your place is saved in this browser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="pattern">
+  <div class="wrap">
+    <h2>Step by step</h2>
+    <div class="pat">
+      <div>
+        <h3>What you need</h3>
+        <p><b>Yarn:</b> DK weight wool in a clear red and a white. The sample uses Sandnes Garn Peer Gynt, 50 g = about 91 m. You need about <span class="k" data-k="yarnR"></span> red and <span class="k" data-k="yarnW"></span> white, a little extra included.</p>
+        <p><b>Needles:</b> 3.5 mm, straight or a short circular used back and forth. Also a safety pin and a blunt tapestry needle.</p>
+        <h3>Check your size</h3>
+        <p>Knit a small red garter square and count: the pattern uses <span class="k" data-k="gauge"></span>. Different? Type yours into the calculator and every count updates. Finished: <span class="k" data-k="lenCm"></span> tip to tip, <span class="k" data-k="widthCm"></span> wide at the star.</p>
+        <h3>Practise first</h3>
+        <p>Cast on 15 stitches in white and knit 20 rows: 3 cord stitches each side in white, 9 red in the middle, no motif. Once the three yarns feel calm, start the scarf.</p>
+        <h3>How to wear it</h3>
+        <p>Put the star at the front of your neck, cross the ends behind, bring them back to the front and tuck or knot them. The tulips then hang upright.</p>
+      </div>
+      <div>
+        <h3>1. Cast on</h3>
+        <p>With the main white, cast on 6 stitches and clip the safety pin to the side facing you. These 6 are the two cords meeting at the tip. Row 1: knit 3, slip 3. Row 2: join the small white, knit 3, slip 3. Row 3: knit 3 with the main white, join the red and make 1 stitch (M1), bring the red to the front, slip 3. Now there is one red stitch between the cords.</p>
+        <h3>2. Grow the left end</h3>
+        <p>On the next red front rows the tracker marks, you add 2 stitches: after the cord, M1L, follow the row, M1R before the last 3, red to the front, slip 3. After row <span class="k" data-k="lastIncRow"></span> you have <span class="k" data-k="wideSts"></span>.</p>
+        <h3>3. The tulips</h3>
+        <p>The first white pair comes on row <span class="k" data-k="firstWhite"></span>. From there the tracker tells you each row: knit some, slip some. Between motifs it is plain red with the white cords.</p>
+        <h3>4. The star</h3>
+        <p>In the middle the Selbu star appears on <span class="k" data-k="star"></span>, from cord to cord.</p>
+        <h3>5. Shrink the right end</h3>
+        <p>On red front rows: after the cord, ssk, follow the row, k2tog before the last 3, red to the front, slip 3. With 3 red stitches left, knit all 3 together. The very last red stitch melts into the cord: knit 2 with the main white, ssk the 3rd cord stitch with it. The tulips come upside down on purpose so they hang upright when you wear it.</p>
+        <h3>6. Bind off and finish</h3>
+        <p>After row <span class="k" data-k="N"></span> you have 6 stitches, just the cords again. Bind off with the main white so the tip matches the start. Weave the ends into the cords, where they disappear. Soak, roll in a towel, dry flat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Videos for every technique</h2>
+    <p>Short and beginner friendly. The mosaic one is worth watching first, with a tiny swatch on your needles.</p>
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/watch?v=34jbS1WQx6Y"><b>Mosaic knitting, step by step</b><span>Only knit and slip. How the motifs appear.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=q4XCrjxYDAQ"><b>Crossing two colours</b><span>The little twist after each cord, so no holes.</span></a>
+      <a class="vid" href="https://youtu.be/CA6ARull7Sg"><b>Long-tail cast on</b><span>For the 6 white stitches at the start.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=6JZghMrHuBY"><b>The I-cord edge</b><span>Slipping the last 3 stitches with the yarn in front, the Sophie edge.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=EIQ4UNAv-Uc"><b>M1L and M1R</b><span>The two neat increases for the left end, a plain M1 for the very first red stitch.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=avn4TcidPXA"><b>ssk and k2tog</b><span>The two decreases for the right end.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=3bDidNx_yB0"><b>Bind off</b><span>Step by step, with slow motion.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="calculator">
+  <div class="wrap">
+    <h2>Calculator</h2>
+    <p>Change gauge or size and every stitch count, row number, tracker row and yarn amount on this page follows.</p>
+    <div class="calc">
+      <form id="form" autocomplete="off">
+        <div class="field"><label for="gs">Stitches per 10 cm, garter</label><input type="number" id="gs" step="0.5" min="16" max="30"></div>
+        <div class="field"><label for="gr">Rows per 10 cm, garter</label><input type="number" id="gr" step="1" min="30" max="56"></div>
+        <div class="field"><label for="len">Length tip to tip, cm</label><input type="number" id="len" step="1" min="50" max="180"></div>
+        <div class="field"><label for="width">Width at the star, cm</label><input type="number" id="width" step="0.5" min="12" max="26"></div>
+        <div class="field"><label for="ballM">Metres per 50 g ball</label><input type="number" id="ballM" step="1" min="50" max="400"></div>
+        <div class="btns"><button type="button" id="reset">Back to pattern sizes</button></div>
+      </form>
+      <div>
+        <div class="res" id="res"></div>
+        <div class="warn" id="warn"></div>
+        <div class="scroll"><table id="plan"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="charts">
+  <div class="wrap">
+    <h2>Charts</h2>
+    <p>Each square is one stitch, each line is one pair of rows, worked from the bottom up. Every motif starts and ends with a white pair. On a red line you knit the red squares and slip the white ones, on a white line the other way round. The white cords are not drawn. The tracker does all of this for you.</p>
+    <div class="charts" id="chartgrid"></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Original design in the Sophie scarf silhouette, worked in garter mosaic. Star drawn from the traditional eight-petal Selbu rose, tulips from Bereg cross-stitch shapes, both redrawn for mosaic knitting. Yarn amounts are estimates.</div></footer>
+<script>
+const MOT={"rose":["......XX.........XX......","......XX.........XX......","......XXXX.....XXXX......","......XXXX.....XXXX......","......XXXXXX.XXXXXX......","........XXXX.XXXX........","XXXXXX..XXXX.XXXX..XXXXXX","..XXXX....XX.XX....XXXX..","..XXXXXX..XX.XX..XXXXXX..","....XXXX.........XXXX....","....XXXXXX.XXX.XXXXXX....","...........XXX...........","....XXXXXX.XXX.XXXXXX....","....XXXX.........XXXX....","..XXXXXX..XX.XX..XXXXXX..","..XXXX....XX.XX....XXXX..","XXXXXX..XXXX.XXXX..XXXXXX","........XXXX.XXXX........","......XXXXXX.XXXXXX......","......XXXX.....XXXX......","......XXXX.....XXXX......","......XX.........XX......","......XX.........XX......"],"tulipM":[".XX....X....XX.",".XX....X....XX.",".XXX..XXX..XXX.","..XX..XXX..XX..","..XXX.XXX.XXX..","..XXX.XXX.XXX..","..XXXXXXXXXXX..","...XXX...XXX...","...XXX...XXX...","....XX...XX....","....XXXXXXX....",".......X.......","XXX....X....XXX",".XX....X....XX.",".XXXX..X..XXXX.","...XX..X..XX...","...XXXXXXXXX...",".....XXXXX.....",".....XXXXX....."],"tulipS":["XX..X..XX","XX..X..XX","XX.XXX.XX",".X.XXX.X.",".XXXXXXX.","..XX.XX..","..XXXXX..","....X....",".XX.X.XX.","..X.X.X..","..XXXXX.."]};
+
+// Garter mosaic scarf, plain red background, white motifs, solid white built-in I-cord on both edges.
+// The scarf is a list of PAIRS of rows (front row + back row), each pair in one colour.
+// Plain parts are red pairs only. Inside a motif, pairs alternate white, red, white ... (each motif starts and ends white).
+// In a pair: knit the stitches of the pair's colour, slip the others purlwise with the yarn on the back of the work.
+// Edges: 3 cord stitches each side, always white. Front rows: knit the right cord with the main white.
+// Back rows: knit the left cord with a small white ball. The other cord is slipped at the end of every row.
+const TIP = 0, CORD = 3; // the tips are just the two white cords, 6 stitches
+const NAMES = { rose: 'Selbu star', tulipM: 'Tulip', tulipS: 'Little tulip' };
+function oddNear(x) { let n = Math.round(x); if (n % 2 === 0) n = x >= n ? n + 1 : n - 1; return n; }
+
+function buildScarf(p) {
+  const warn = [];
+  const rW = MOT.rose[0].length, rH = MOT.rose.length;
+  let Bf = oddNear(p.width * p.gs / 10 - 3);
+  if (Bf < rW + 2) { warn.push('Width raised so the star fits.'); Bf = rW + 2; }
+  const incN = (Bf + 1) / 2; // 0 to 1 stitch, then 2 at a time
+  let A = Math.round(p.len * p.gr / 20); if (A % 2 === 0) A++;
+  const minA = 2 * (2 * incN + 6) + rH + 2;
+  if (A < minA) { A = minA % 2 ? minA : minA + 1; warn.push(`Length raised to ${Math.round(A * 20 / p.gr)} cm so the shaping fits.`); }
+  const mid = (A + 1) / 2, rs = mid - (rH - 1) / 2;
+  // provisional taper on the left half: pairs 3 .. rs-3
+  const span = rs - 3 - 2, step = span / Math.max(1, incN - 1);
+  const want = []; for (let i = 0; i < incN; i++) want.push(Math.round(2 + i * step));
+  const provW = j => { let n = 0; for (const q of want) if (q <= j) n++; return Math.max(0, 2 * n - 1); };
+  // motif placement (left half), mirrored to the right half
+  const places = [{ key: 'rose', start: rs, end: rs + rH - 1, flip: false, part: 'Middle' }];
+  const gap = 4;
+  const fitsW = (key, s, e, W) => { const w = MOT[key][0].length; for (let j = s; j <= e; j++) { const b = W(j); if (b < w + 2 || b > w + 8) return false; } return s >= 4; };
+  let end = rs - gap - 1;
+  for (const key of ['tulipM', 'tulipS', 'tulipS', 'tulipS']) {
+    const h = MOT[key].length;
+    let placed = false;
+    for (let e = end; e - h + 1 >= 4 && !placed; e--) {
+      if (fitsW(key, e - h + 1, e, provW)) {
+        places.push({ key, start: e - h + 1, end: e, flip: false, part: 'Left end' });
+        places.push({ key, start: A + 1 - e, end: A + 1 - (e - h + 1), flip: true, part: 'Right end' });
+        end = e - h - gap; placed = true;
+      }
+    }
+    if (!placed) break;
+  }
+  if (places.length < 3) warn.push('Ends too short for tulips: make the scarf a little longer.');
+  // pair colours: white on odd motif rows (row 1 is white), red elsewhere
+  const col = new Array(A + 2).fill(0);
+  for (const q of places) for (let j = q.start; j <= q.end; j++) col[j] = (j - q.start) % 2 === 0 ? 1 : 0;
+  // shaping only on red pairs: increases on the left half, decreases on the right half
+  const incRows = [], decRows = [];
+  let last = 1;
+  for (const q of want) { let j = Math.max(q, last + 1); while (col[j] !== 0) j++; incRows.push(j); last = j; }
+  last = mid;
+  for (const q of incRows.slice().reverse()) { let j = Math.max(A + 2 - q, last + 1); while (j <= A && col[j] !== 0) j++; decRows.push(j); last = j; }
+  if (decRows[decRows.length - 1] > A || incRows[incRows.length - 1] >= rs) warn.push('Shaping is tight for this length.');
+  const Bw = new Array(A + 2).fill(0);
+  let ni = 0, nd = 0;
+  for (let j = 1; j <= A; j++) { if (incRows.includes(j)) ni++; if (decRows.includes(j)) nd++; Bw[j] = nd ? Math.max(0, Bf - 2 * nd) : Math.max(0, 2 * ni - 1); }
+  // cells
+  const off = (Bf - 1) / 2, G = [];
+  for (let j = 0; j <= A + 1; j++) G.push(new Array(Bf).fill(0));
+  for (const q of places) {
+    const g = MOT[q.key], h = g.length, mw = (g[0].length - 1) / 2;
+    for (let i = 0; i < h; i++) { const j = q.start + i, row = q.flip ? i : h - 1 - i; for (let c = -mw; c <= mw; c++) if (g[row][c + mw] === 'X') G[j][c + off] = 1; }
+    q.mw = mw;
+  }
+  return { p, A, N: 2 * A, Bf, Bw, col, incN, incRows, decRows, mid, G, off, places, warn };
+}
+
+const cellsOf = (S, j) => { const hw = (S.Bw[j] - 1) / 2, out = []; for (let c = -hw; c <= hw; c++) out.push(S.G[j][c + S.off]); return out; };
+
+function legal(S) { // every slipped stitch must already be its colour in the pair below; the outer body stitch stays red
+  let bad = 0;
+  for (let j = 1; j <= S.A; j++) {
+    const hw = (S.Bw[j] - 1) / 2;
+    for (let c = -S.off; c <= S.off; c++) {
+      const X = S.G[j][c + S.off];
+      if (Math.abs(c) > hw) { if (X) bad++; continue; }
+      if (Math.abs(c) === hw && X) bad++; // outer body stitch stays red for shaping
+      if (X !== S.col[j]) { const below = j > 1 && Math.abs(c) <= (S.Bw[j - 1] - 1) / 2 ? S.G[j - 1][c + S.off] : 0; if (below !== X) bad++; }
+    }
+  }
+  return bad;
+}
+
+function rowInfo(S, r) {
+  const j = Math.ceil(r / 2), rs = r % 2 === 1, col = S.col[j], B = S.Bw[j], prev = j > 1 ? S.Bw[j - 1] : TIP;
+  const action = rs && B > prev ? 'inc' : rs && B < prev ? 'dec' : 'plain';
+  const cells = cellsOf(S, j), order = rs ? cells.slice().reverse() : cells;
+  const body = order.map(v => (v === col ? 'k' : 's'));
+  const steps = [];
+  let core = body, pre = null, post = null;
+  if (action === 'inc' && prev === 0) { core = []; pre = 'M1'; }
+  else if (action === 'inc') { core = body.slice(1, body.length - 1); pre = 'M1L'; post = 'M1R'; }
+  else if (action === 'dec' && prev === 1) core = [];
+  else if (action === 'dec' && prev === 3) { core = []; pre = 'k3tog'; }
+  else if (action === 'dec') { core = body.slice(1, body.length - 1); pre = 'ssk'; post = 'k2tog'; }
+  steps.push(action === 'dec' && prev === 1 ? { t: 'cordssk', side: 'right' } : { t: 'cord', side: rs ? 'right' : 'left' });
+  if (pre) steps.push({ t: 'sp', lab: pre });
+  for (const x of core) { const l = steps[steps.length - 1]; if (l.t === x) l.n++; else steps.push({ t: x, n: 1 }); }
+  if (post) steps.push({ t: 'sp', lab: post });
+  steps.push({ t: 'slip3' });
+  let run = 0, maxFloat = 0;
+  for (const x of body) { run = x === 's' ? run + 1 : 0; maxFloat = Math.max(maxFloat, run); }
+  const plain = col === 0 && !cells.includes(1);
+  const prevCol = j > 1 ? S.col[j - 1] : 0;
+  const motifs = S.places.filter(q => j >= q.start && j <= q.end).map(q => ({ key: q.key, part: q.part, row: q.flip ? q.end - j + 1 : j - q.start + 1, rows: q.end - q.start + 1 }));
+  const notes = [];
+  if (r === 1) notes.push('Before this row: cast on 6 stitches with the main white. Clip a safety pin to the side facing you: that is the front. Rows 1 and 2 are just the two cords meeting at the tip.');
+  if (action === 'inc' && prev === 0) notes.push('Join the red here: after the cord, make 1 stitch with red (M1). That is your first red stitch.');
+  if (action === 'dec' && prev === 1) notes.push('The last red stitch disappears into the cord: knit 2 with the main white, then ssk the 3rd cord stitch together with the red one. Cut the red, leaving a tail.');
+  if (r === 2) notes.push('Join the small white ball here, for the 3 cord stitches on this side.');
+  if (rs && col === 1 && prevCol === 0) notes.push('White pair: after the cord, just keep knitting with the same main white. The red rests.');
+  if (rs && col === 0 && prevCol === 1) notes.push('Back to red: after the cord, lift the red up from under the white.');
+  if (j === S.mid && rs) notes.push('This is the middle of the scarf, the centre of the star.');
+  if (r === S.N) notes.push('Last row. Then bind off all 6 stitches with the main white, so the tip matches the start.');
+  return { r, j, rs, col, B, sts: B + 2 * CORD, action, steps, maxFloat, plain, motifs, notes };
+}
+
+function yarnS(S) {
+  const kn = 3.65 * 10 / S.p.gs, fl = 1.1 * 10 / S.p.gs, m = [0, 0];
+  for (let j = 1; j <= S.A; j++) {
+    const col = S.col[j], cells = cellsOf(S, j), knit = cells.filter(v => v === col).length;
+    m[col] += 2 * (knit * kn + (cells.length - knit) * fl);
+  }
+  const cord = S.A * 3 * kn; // each cord is knitted once per pair of rows
+  const red = Math.ceil(m[0] / 100 * 1.15), white = Math.ceil((m[1] + cord + 18 * kn) / 100 * 1.15), small = Math.ceil(cord / 100 * 1.2);
+  return { metres: [red, white + small], red, white, small, balls: [Math.max(1, Math.ceil(red / S.p.ballM)), Math.max(1, Math.ceil((white + small) / S.p.ballM))] };
+}
+
+
+
+// Where every ball is at the START of each row, worked out by following the yarns through the whole scarf.
+// junction: 'R' = right end seen from the front, 'L' = left end. side: 'RS' front face, 'WS' back face.
+function yarnStates(S) {
+  const st = { MW: { at: 'R', side: 'WS', on: true }, SW: { on: false }, R: { on: false } };
+  const out = [null];
+  for (let r = 1; r <= S.N; r++) {
+    const i = rowInfo(S, r), start = i.rs ? 'R' : 'L', other = i.rs ? 'L' : 'R', facing = i.rs ? 'RS' : 'WS', away = i.rs ? 'WS' : 'RS';
+    const snap = {};
+    for (const y of ['MW', 'SW', 'R']) {
+      const s = st[y];
+      snap[y] = s.on ? { here: s.at === start, behind: s.side === away } : { here: false, behind: false, off: s.done ? 'finished' : 'not joined yet' };
+    }
+    out.push(snap);
+    const cordY = i.steps[0].t === 'cordssk' ? 'MW' : (i.rs ? 'MW' : 'SW');
+    const bodyY = i.col ? 'MW' : 'R';
+    const body = i.steps.some(x => !['cord', 'cordssk', 'slip3'].includes(x.t));
+    st[cordY] = { at: start, side: away, on: true };
+    if (body) st[bodyY] = { at: other, side: facing, on: true }; // middle yarn ends at the far end, brought to the front
+    if (i.steps[0].t === 'cordssk') st.R = { on: false, done: true };
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { yarnStates, buildScarf, rowInfo, yarnS, legal, cellsOf, MOT, NAMES };
+
+{
+const DEF = { gs: 22, gr: 42, len: 100, width: 14, ballM: 91 };
+const LIM = { gs: [16, 30], gr: [30, 56], len: [50, 180], width: [10, 26], ballM: [50, 400] };
+const KEY = 'starTulipScarf.v4';
+const $ = id => document.getElementById(id);
+const RGB = { 0: [176, 24, 44], 1: [251, 247, 240] };
+const CN = ['red', 'white'];
+let st = { s: { ...DEF }, row: 1 };
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.s) st = { s: { ...DEF, ...j.s }, row: +j.row || 1 }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let S, Y, YS, img;
+const cm = x => (Math.round(x * 10) / 10) + ' cm';
+const ink = () => getComputedStyle(document.body).color;
+const span = (a, b) => a === b ? `${a}` : `${a} to ${b}`;
+
+function setup(cv, W, H) {
+  const d = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = false; return g;
+}
+
+function makeImg() { // the scarf laid flat: x = pair of rows, y = stitch, white I-cord all around
+  const hm = S.Bf + 4, W = S.A + 4;
+  const c = document.createElement('canvas'); c.width = W; c.height = hm;
+  const g = c.getContext('2d'), im = g.createImageData(W, hm), d = im.data;
+  const put = (x, y, v) => { const o = (y * W + x) * 4, col = RGB[v]; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255; };
+  for (let j = 1; j <= S.A; j++) {
+    const seq = [1, 1].concat(cellsOf(S, j), [1, 1]), top = Math.floor((hm - seq.length) / 2);
+    seq.forEach((v, i) => put(j + 1, top + i, v));
+    if (j === 1 || j === S.A) for (const x of (j === 1 ? [0, 1] : [W - 1, W - 2])) for (let i = 1; i < seq.length - 1; i++) put(x, top + i, 1);
+  }
+  g.putImageData(im, 0, 0); return c;
+}
+
+function drawMap() {
+  const cv = $('map1'), W = cv.clientWidth; if (!W) return;
+  const a = W / (S.A + 4), H = Math.max(40, Math.round((S.Bf + 4) * a * st.s.gr / (2 * st.s.gs)));
+  const g = setup(cv, W, H);
+  g.drawImage(img, 0, 0, S.A + 4, S.Bf + 4, 0, 0, W, H);
+  const k = Math.ceil(st.row / 2), x = (k + 1.5) * a;
+  g.fillStyle = '#1f1416'; g.fillRect(x - 2.5, 0, 5, H);
+  g.fillStyle = '#ffd84a'; g.fillRect(x - 1, 0, 2, H);
+  const r0 = S.places[0], a1 = (r0.start + 1) / (S.A + 4) * 100, a2 = (r0.end - r0.start + 1) / (S.A + 4) * 100;
+  $('maplab').innerHTML = `<div style="width:${a1}%">Left end</div><div style="width:${a2}%">Star</div><div style="width:${100 - a1 - a2}%">Right end</div>`;
+}
+
+function drawZoom() {
+  const cv = $('z1'), W = cv.clientWidth; if (!W) return;
+  const rows = 19, cols = S.Bf + 6, cw = Math.max(5, Math.min(16, Math.floor(W / cols))), ch = Math.max(5, Math.round(cw * 2 * st.s.gs / st.s.gr));
+  const H = rows * ch, g = setup(cv, W, H), x0 = Math.floor((W - cols * cw) / 2), cc = (cols - 1) / 2, k0 = Math.ceil(st.row / 2);
+  for (let i = 0; i < rows; i++) {
+    const k = k0 + 9 - i; if (k < 1 || k > S.A) continue;
+    const seq = [1, 1, 1].concat(cellsOf(S, k), [1, 1, 1]), hw = (seq.length - 1) / 2;
+    g.globalAlpha = k < k0 ? 0.4 : 1;
+    seq.forEach((v, j) => {
+      g.fillStyle = v ? '#fbf7f0' : '#b0182c';
+      g.fillRect(x0 + (cc - hw + j) * cw, i * ch, cw, ch);
+      if (cw >= 7) { g.strokeStyle = 'rgba(0,0,0,.15)'; g.strokeRect(x0 + (cc - hw + j) * cw + .5, i * ch + .5, cw - 1, ch - 1); }
+    });
+  }
+  g.globalAlpha = 1; g.strokeStyle = ink(); g.lineWidth = 2;
+  g.strokeRect(x0 - 2, 9 * ch - 1, cols * cw + 4, ch + 2);
+}
+
+function chips(info) {
+  const c = info.col, o = 1 - c, cls = v => (v ? 'w' : 'r');
+  return info.steps.map(s => {
+    if (s.t === 'cord') return `<span class="c w">${s.side === 'right' ? 'main white' : 'small white'}: knit 3</span>`;
+    if (s.t === 'cordssk') return `<span class="c w">main white: knit 2, ssk</span>`;
+    if (s.t === 'sp') return `<span class="c ${cls(c)}">${s.lab}</span>`;
+    if (s.t === 'k') return `<span class="c ${cls(c)}">knit ${s.n}</span>`;
+    if (s.t === 's') return `<span class="c ${cls(o)} s">slip ${s.n}</span>`;
+    const mid = info.steps.some(x => !['cord', 'cordssk', 'slip3'].includes(x.t));
+    return mid ? `<span class="c sl">${info.col ? 'white' : 'red'} to front, slip 3</span>` : `<span class="c w s">slip 3</span>`;
+  }).join('');
+}
+
+function words(info) {
+  const col = CN[info.col], other = CN[1 - info.col];
+  const body = info.steps.filter(s => s.t !== 'cord' && s.t !== 'cordssk' && s.t !== 'slip3');
+  const list = body.map(s => s.t === 'sp' ? s.lab : (s.t === 'k' ? 'knit ' : 'slip ') + s.n).join(', ');
+  const hasSlip = body.some(s => s.t === 's');
+  const end = body.length ? ` Bring the ${info.col ? 'main white' : 'red'} to the front, then slip the last 3 purlwise. Turn.` : ' Slip the last 3 purlwise, leave the white at the back. Turn.';
+  if (info.steps[0].t === 'cordssk') return 'With the main white: knit 2, then ssk the 3rd cord stitch together with the last red stitch. The red is finished.' + end;
+  const cord = info.rs ? 'Knit 3 with the main white (right cord).' : 'Knit 3 with the small white (left cord).';
+  if (!body.length) return cord + end;
+  let mid;
+  if (info.action === 'inc' && body[0].lab === 'M1') mid = 'Join the red and make 1 stitch (M1) right after the cord.';
+  else if (info.rs && info.col === 1) mid = `Keep going with the same white: ${list}.`;
+  else if (!info.rs && info.col === 1) mid = `Cross the main white under the small one, then ${list}.`;
+  else mid = `Cross the ${col} under the white, then ${list}.`;
+  const slipRule = hasSlip ? (info.rs ? ' Every slip here is purlwise with the yarn behind the needles.' : ` Knit every ${col} stitch, slip every ${other} one purlwise with the yarn toward you.`) : '';
+  return `${cord} ${mid}${slipRule}${end}`;
+}
+
+function yarnCheck(info) {
+  const y = YS[info.r], nm = { MW: 'main white', SW: 'small white', R: 'red' }, cls = { MW: 'w', SW: 'w', R: 'r' };
+  const cordY = info.steps[0].t === 'cordssk' ? 'MW' : (info.rs ? 'MW' : 'SW'), bodyY = info.col ? 'MW' : 'R';
+  const body = info.steps.some(x => !['cord', 'cordssk', 'slip3'].includes(x.t));
+  const used = new Set([cordY]); if (body) used.add(bodyY);
+  const chip = k => `<span class="c ${cls[k]}">${nm[k]}</span>`;
+  const here = [], far = [], rest = [];
+  for (const k of ['MW', 'R', 'SW']) {
+    if (y[k].off) continue;
+    if (y[k].here) (used.has(k) ? here : rest).push(k); else far.push(k);
+  }
+  const finishing = info.steps[0].t === 'cordssk';
+  let h = '<b>Your yarns now</b>';
+  if (here.length) h += `<div class="ycrow">Ready at your start, behind the work: ${here.map(chip).join(' ')}</div>`;
+  const off = ['MW', 'R', 'SW'].filter(k => y[k].off === 'not joined yet' && used.has(k));
+  if (off.length) h += `<div class="ycrow">Join at your start on this row: ${off.map(chip).join(' ')}</div>`;
+  if (rest.length) h += finishing ? `<div class="ycrow">${rest.map(chip).join(' ')} is done after this row: cut it, leaving a tail.</div>` : `<div class="ycrow">Waiting at your start, not used this row: ${rest.map(chip).join(' ')}</div>`;
+  if (far.length) h += `<div class="ycrow">Resting at the far end, hanging toward you: ${far.map(chip).join(' ')} Leave it and slip the last 3 past it.</div>`;
+  return h;
+}
+
+function renderTracker() {
+  const info = rowInfo(S, st.row);
+  $('rnum').textContent = st.row;
+  $('rof').textContent = `of ${S.N} rows`;
+  const part = info.j < S.places[0].start ? 'Left end' : info.j > S.places[0].end ? 'Right end' : 'Middle';
+  $('rsec').textContent = info.B === 0 && info.action === 'plain' ? `${part}. The tip: just the two white cords.` : `${part}. ${info.rs ? 'Front row: the pinned side faces you.' : 'Back row: the pinned side faces away.'} ${info.col ? 'White pair.' : 'Red pair.'}`;
+  $('rbar').style.width = ((st.row - 1) / S.N * 100) + '%';
+  const diff = Math.abs(info.sts - (info.r > 1 ? rowInfo(S, info.r - 1).sts : 6)), unit = diff === 1 ? 'stitch' : 'stitches';
+  const tags = [[{ inc: `Increase row, ${diff} more ${unit}`, dec: `Decrease row, ${diff} fewer ${unit}`, plain: info.B === 0 ? 'Cords only' : info.plain ? 'Plain red row' : `${info.col ? 'White' : 'Red'} row` }[info.action], info.action !== 'plain'], [`${info.sts} stitches`, false]];
+  if (info.maxFloat > 6) tags.push([`Longest slip run ${info.maxFloat}, keep it loose`, false]);
+  for (const m of info.motifs) tags.push([`${NAMES[m.key]}, chart row ${m.row} of ${m.rows}`, false]);
+  $('rtags').innerHTML = tags.map(([t, on]) => `<span class="tag${on ? ' act' : ''}">${t}</span>`).join('');
+  $('n1').innerHTML = chips(info);
+  $('w1').textContent = words(info);
+  $('yc').innerHTML = yarnCheck(info);
+  $('rnotes').innerHTML = info.notes.map(n => `<li>${n}</li>`).join('');
+  $('jumpto').max = S.N; $('jumpto').placeholder = 'Row';
+  drawZoom(); drawMap(); save();
+}
+
+function renderCalc() {
+  const s = st.s;
+  const res = [
+    [(S.Bf + 6) + ' sts', `at the widest, ${S.Bf} plus a 3 stitch white cord each side`],
+    ['6 sts', 'cast on in white, the two cords'],
+    [`${S.incN}`, 'increase rows on the left end, mirrored on the right'],
+    [S.N + ' rows', 'tip to tip'],
+    [cm(S.N / s.gr * 10), `long, ${cm((S.Bf + 3) / s.gs * 10)} wide in the middle`],
+    [`${Y.balls[0]} + ${Y.balls[1]}`, `balls, about ${Y.red} m red and ${Y.white + Y.small} m white`]
+  ];
+  $('res').innerHTML = res.map(([b, t]) => `<div><div class="big">${b}</div><span>${t}</span></div>`).join('');
+  $('warn').textContent = S.warn.join(' ');
+  const ro = S.places[0], lastInc = S.incRows[S.incN - 1], firstDec = S.decRows[0];
+  const fmt = list => list.sort((a, b) => a.start - b.start).map(q => `${NAMES[q.key].toLowerCase()} rows ${span(2 * q.start - 1, 2 * q.end)}`).join(', ') || 'none';
+  const L = fmt(S.places.filter(q => q.part === 'Left end')), R = fmt(S.places.filter(q => q.part === 'Right end'));
+  const rows = [
+    ['Cast on', 'before row 1', '6', '6 stitches in white, just the two cords'],
+    ['Left end grows', span(1, 2 * lastInc), `6 to ${S.Bf + 6}`, `First 1 red stitch, then 2 more on each of ${S.incN - 1} red front rows. Motifs: ${L}`],
+    ['Middle', span(2 * lastInc + 1, 2 * firstDec - 2), `${S.Bf + 6}`, `Selbu star rows ${span(2 * ro.start - 1, 2 * ro.end)}`],
+    ['Right end shrinks', span(2 * firstDec - 1, S.N), `${S.Bf + 6} to 6`, `2 fewer on red front rows, the last red stitch melts into the cord. Motifs: ${R}`],
+    ['Bind off', 'after ' + S.N, '6', 'All stitches in white']
+  ];
+  $('plan').innerHTML = '<thead><tr><th>Part</th><th>Rows</th><th>Sts</th><th>What happens</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('') + '</tbody>';
+  for (const k in s) { const el = $(k); if (el && document.activeElement !== el) el.value = s[k]; }
+}
+
+function renderPattern() {
+  const s = st.s, ro = S.places[0];
+  const v = {
+    yarnR: `${Y.red} m (${Y.balls[0]} ball${Y.balls[0] > 1 ? 's' : ''})`, yarnW: `${Y.white + Y.small} m (${Y.balls[1]} ball${Y.balls[1] > 1 ? 's' : ''})`, smallM: `${Y.small} m`,
+    firstWhite: 2 * S.col.indexOf(1) - 1,
+    gauge: `${s.gs} stitches and ${s.gr} rows = 10 cm`, lenCm: cm(S.N / s.gr * 10), widthCm: cm((S.Bf + 4) / s.gs * 10),
+    incN: S.incN, lastIncRow: 2 * S.incRows[S.incN - 1] - 1, wideSts: `${S.Bf + 6} stitches`,
+    firstDecRow: 2 * S.decRows[0] - 1, N: S.N, star: `rows ${span(2 * ro.start - 1, 2 * ro.end)}`
+  };
+  document.querySelectorAll('[data-k]').forEach(e => { e.textContent = v[e.dataset.k]; });
+  $('figs').innerHTML = [[`${S.Bf + 6}`, 'stitches at the widest'], [`${S.N}`, 'rows tip to tip'], [`${Y.balls[0]} + ${Y.balls[1]}`, 'balls red and white']]
+    .map(([b, t]) => `<div class="fig1"><div class="big">${b}</div><span>${t}</span></div>`).join('');
+}
+
+function drawCharts() {
+  const list = [['rose', 'The middle of the scarf'], ['tulipM', 'Once on each end'], ['tulipS', 'Toward the tips']];
+  $('chartgrid').innerHTML = list.map(([k, t]) => `<figure style="margin:0"><h3>${NAMES[k]}</h3><div class="chart"><canvas id="ch-${k}"></canvas></div><div class="cap">${MOT[k][0].length} stitches wide, ${MOT[k].length} pairs of rows. ${t}. The stripe on the left shows each pair's colour.</div></figure>`).join('');
+  const col = ink();
+  for (const [k] of list) {
+    const g = MOT[k], h = g.length, cw = 12, ch = Math.round(cw * 2 * st.s.gs / st.s.gr), w = g[0].length * cw + 52, H = h * ch + 2, x = setup($('ch-' + k), w, H);
+    $('ch-' + k).style.width = w + 'px';
+    g.forEach((row, ri) => {
+      const n = h - ri, rc = n % 2; // row 1 is a white pair, then they alternate
+      x.fillStyle = rc ? '#fbf7f0' : '#b0182c'; x.fillRect(0, ri * ch, 10, ch); x.strokeStyle = 'rgba(0,0,0,.25)'; x.strokeRect(.5, ri * ch + .5, 9, ch - 1);
+      [...row].forEach((c, ci) => { x.fillStyle = c === 'X' ? '#fbf7f0' : '#b0182c'; x.fillRect(16 + ci * cw, ri * ch, cw, ch); x.strokeStyle = 'rgba(0,0,0,.18)'; x.strokeRect(16 + ci * cw + .5, ri * ch + .5, cw - 1, ch - 1); });
+      x.fillStyle = col; x.font = '12px Inter, sans-serif'; x.textBaseline = 'middle';
+      if (n === 1 || n % 5 === 0) x.fillText(String(n), 16 + g[0].length * cw + 6, ri * ch + ch / 2);
+    });
+  }
+}
+
+function rebuild() {
+  S = buildScarf(st.s); Y = yarnS(S); YS = yarnStates(S);
+  st.row = Math.min(Math.max(1, st.row), S.N);
+  img = makeImg(); renderPattern(); renderCalc(); renderTracker(); drawCharts();
+}
+function go(r) { st.row = Math.min(Math.max(1, Math.round(r)), S.N); renderTracker(); }
+
+$('next').addEventListener('click', () => go(st.row + 1));
+$('prev').addEventListener('click', () => go(st.row - 1));
+$('go').addEventListener('click', () => { const v = +$('jumpto').value; if (v) go(v); });
+$('jumpto').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = +$('jumpto').value; if (v) go(v); } });
+$('copy').addEventListener('click', async () => {
+  const info = rowInfo(S, st.row);
+  try { await navigator.clipboard.writeText(`Row ${st.row} of ${S.N}: ${words(info)} ${info.sts} stitches.`); $('copied').textContent = 'Row copied.'; }
+  catch (e) { $('copied').textContent = 'Copy is blocked here, select the text instead.'; }
+});
+$('map1').addEventListener('click', e => { const b = $('map1').getBoundingClientRect(); const k = Math.floor((e.clientX - b.left) / b.width * (S.A + 4)) - 1; go(2 * Math.min(Math.max(k, 1), S.A) - 1); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') go(st.row + 1);
+  if (e.key === 'ArrowLeft') go(st.row - 1);
+});
+$('form').addEventListener('input', e => {
+  const k = e.target.id, v = parseFloat(e.target.value);
+  if (!(k in LIM) || !isFinite(v) || v < LIM[k][0] || v > LIM[k][1]) return;
+  st.s[k] = v; rebuild();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { st.s = { ...DEF }; rebuild(); });
+const ro = new ResizeObserver(() => { drawMap(); drawZoom(); });
+ro.observe($('map1')); ro.observe($('z1'));
+const mo = new MutationObserver(() => { drawCharts(); renderTracker(); });
+mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+rebuild();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+}
+
+</script>
+</body>
+</html>

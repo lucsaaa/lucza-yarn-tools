@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose &amp; Tulip Hood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday craft tool, warm and exact, beginner friendly
+   IDEA a knitter's chart folder: the whole hood laid flat as one knitted strip, with a ruler on your current row
+   PICTURE the hood laid flat tip to tip, white I-cord frame, roses and tulips, with a live "you are here" line
+   COLOUR folk red #b0182c and wool white #fbf7f0 on white (night: deep red-black), ink near black
+   TYPE Familjen Grotesk for titles and big numbers, Inter for text
+   LAYOUT title and figures, then the strip full width, then tracker (round left, zoom chart right); stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#1f1416,#f5ece8);--mut:light-dark(#6d5b5d,#bba8a8);--red:#b0182c;--redt:light-dark(#a3152a,#ff7385);--wool:#fbf7f0;--panel:light-dark(#fbf2f0,#22110f);--line:light-dark(#ecdcd9,#3b2327);--chip:light-dark(#e9d6d3,#4a2a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Familjen Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);color:var(--redt);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.sub{color:var(--mut);margin-top:10px;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px}
+.fig1 .big{font-size:clamp(26px,3vw,36px);color:var(--ink);white-space:nowrap}
+.fig1 span{display:block;color:var(--mut);font-size:14px}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;padding-top:18px;font-size:15px}
+.nav a{color:var(--redt);flex:none;text-decoration:none;font-weight:600;padding:8px 0}
+.strip{background:var(--panel);border-block:1px solid var(--line)}
+.mapband{background:#24161a;color:#e9dcd8}
+.mapband .layerlab,.mapband .maplab{color:#cdbbb8}
+.mapband .maplab div{border-left-color:#4a3236}
+.mapbox{position:relative}
+.map{display:block;width:100%;height:120px;cursor:pointer;image-rendering:pixelated}
+.maplab{display:flex;font-size:13px;color:var(--mut);margin-top:6px}
+.maplab div{border-left:1px solid var(--line);padding-left:6px;white-space:nowrap;overflow:hidden}
+.layerlab{font-size:13px;color:var(--mut);margin:4px 0}
+.trk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.rnd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rnd .big{font-size:clamp(56px,8vw,88px);color:var(--redt)}
+.rnd .of{color:var(--mut);font-size:18px}
+.sec{font-weight:600;font-size:18px;margin:6px 0 2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;background:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.tag.act{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.ndl{margin:12px 0}
+.ndl b{display:block;font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.c{display:inline-flex;align-items:center;gap:4px;min-width:34px;height:32px;padding:0 8px;border-radius:6px;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;justify-content:center;border:1px solid transparent}
+.c.r{background:var(--red);color:#fff}
+.c.w{background:var(--wool);color:#3a1a1f;border-color:var(--chip)}
+.c.s{outline:2px dashed var(--ink);outline-offset:1px}
+.c small{font-weight:500;font-size:12px;opacity:.9}
+.notes{margin:10px 0 0;padding-left:18px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);color:#fff;border-color:var(--red)}
+button:hover{border-color:var(--redt)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+.jump{display:flex;gap:8px;align-items:center}
+input[type=number]{font:16px Inter,sans-serif;width:6.5em;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.zoom canvas{display:block;width:100%;image-rendering:pixelated}
+.cap{font-size:13px;color:var(--mut);margin-top:6px}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.field label{font-size:15px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.res .big{font-size:28px;white-space:nowrap}
+.res span{display:block;color:var(--mut);font-size:14px}
+.warn{color:var(--redt);font-weight:600;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.chart{overflow-x:auto}
+.chart canvas{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card p{margin:0}
+.words{font-size:16px;margin:10px 0 0;max-width:none}
+.c.sl{background:transparent;color:var(--ink);border:2px dashed var(--mut)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input,.cb{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#b0182c}
+#z1{display:block;width:100%;image-rendering:pixelated}
+.how{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0;max-width:none}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:8px 0 24px}
+.vid{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+a.vid:hover{border-color:var(--redt)}
+a.vid b{color:var(--redt)}
+.vid b{display:block;font-size:17px;margin-bottom:4px}
+.vid span{display:block;font-size:15px;color:var(--mut)}
+.jmco{padding-left:22px;max-width:75ch}
+.jmco li{margin-bottom:8px}
+.pat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px}
+.pat ol{padding-left:22px;margin:0}
+.pat li{margin-bottom:10px;max-width:68ch}
+.k{font-weight:600;white-space:nowrap}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.trk,.calc,.pat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Rose &amp; Tulip Hood</h1>
+        <p class="sub">A beginner friendly hood in the Sophie silhouette. One flat piece in red, a white I-cord edge built in as you go, then a white Selbu rose over each ear and Bereg tulips down the ties, stitched on at the end.</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#start">Start here</a><a href="#tracker">Row tracker</a><a href="#pattern">Step by step</a><a href="#embroidery">Embroidery</a><a href="#skills">Videos</a><a href="#calculator">Calculator</a><a href="#charts">Charts</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>Start here</h2>
+    <div class="cards">
+      <div class="card"><h3>Just knit and purl</h3><p>The hood is one flat piece, knit back and forth like the Sophie. The red part is plain stockinette: knit the right-side rows, purl the wrong-side rows. You only ever knit with one colour at a time.</p></div>
+      <div class="card"><h3>The Sophie edge, in white</h3><p>Every row starts with 3 white stitches and ends by slipping the last 3. That builds a round white I-cord on both edges while you knit. Keep one small white ball at each edge, and each one always stays on its own side.</p></div>
+      <div class="card"><h3>Rose and tulips come last</h3><p>When the knitting is done, you stitch the white motifs on with a blunt needle, square by square from the charts. It is called duplicate stitch and it is as calm as cross-stitch, very fitting for Bereg tulips.</p></div>
+      <div class="card"><h3>Row 1, in words</h3><p>Cast on 9 stitches with white. Knit 3 white, join red and knit 3, slip the last 3 purlwise with the yarn in front, turn. Row 2: join the second white, knit 3, purl 3 red, slip 3, turn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mapband" aria-label="The whole hood, laid flat">
+  <div class="wrap mapbox">
+    <div class="layerlab">The whole hood laid flat, tip to tip. Tap anywhere to jump to that row.</div>
+    <canvas id="map1" class="map"></canvas>
+    <div class="maplab" id="maplab"></div>
+  </div>
+</section>
+
+<section class="band" id="tracker">
+  <div class="wrap trk">
+    <div>
+      <div class="rnd"><span class="big" id="rnum">1</span><span class="of" id="rof">of 552 rows</span></div>
+      <div class="sec" id="rsec"></div>
+      <div class="bar"><i id="rbar"></i></div>
+      <div class="tags" id="rtags"></div>
+      <div class="ndl"><b>This row, in order</b><div class="chips" id="n1"></div><p class="words" id="w1"></p></div>
+      <ul class="notes" id="rnotes"></ul>
+      <div class="btns">
+        <button id="prev">Previous row</button>
+        <button class="main" id="next">Row done, next</button>
+        <span class="jump"><input type="number" id="jumpto" min="1" aria-label="Go to row"><button id="go">Go</button></span>
+        <button id="copy">Copy row</button>
+      </div>
+      <div class="cap" id="copied" aria-live="polite"></div>
+    </div>
+    <div>
+      <canvas id="z1"></canvas>
+      <p class="cap">Your row is outlined, faded rows are done. White edges are knitted. Pale pink squares are where the white motifs get stitched on later, you knit them red for now. Your place is saved in this browser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="pattern">
+  <div class="wrap">
+    <h2>Step by step</h2>
+    <div class="pat">
+      <div>
+        <h3>What you need</h3>
+        <p><b>Yarn:</b> DK weight wool in a clear red and a white. The sample uses Sandnes Garn Peer Gynt, 50 g = about 91 m. You need about <span class="k" data-k="yarnR"></span> red and <span class="k" data-k="yarnW"></span> white, a little extra included.</p>
+        <p><b>Two small white balls:</b> before you start, wind two small balls of about <span class="k" data-k="edgeM"></span> each from the white. One lives at each edge. Keep the rest for the embroidery.</p>
+        <p><b>Needles:</b> 3.5 mm, straight or a circular used back and forth. Also a blunt tapestry needle, one removable marker, and some scrap yarn in another colour.</p>
+        <h3>Check your size first</h3>
+        <p>Knit a red square of about 25 stitches and 30 rows in stockinette, wash it and let it dry. The pattern uses <span class="k" data-k="gauge"></span>. Got a different number? Type yours into the calculator and every count on this page updates.</p>
+        <p>Finished: hood <span class="k" data-k="depthCm"></span> deep, face opening <span class="k" data-k="hoodCm"></span> from chin over the head to chin, each tie <span class="k" data-k="tieCm"></span>, <span class="k" data-k="totalCm"></span> tip to tip.</p>
+        <h3>The rhythm of every row</h3>
+        <ol>
+          <li>Knit 3 with the white that is hanging at this edge.</li>
+          <li>Cross the red under the white, so there is no hole.</li>
+          <li>With red, knit (right side) or purl (wrong side) to the last 3 stitches.</li>
+          <li>Slip the last 3 stitches purlwise with the yarn in front. Turn.</li>
+        </ol>
+        <p>That is the whole secret of the Sophie edge: the slipped stitches curl into a little white rope. Do not pull the first white stitch tight, the cord rolls by itself.</p>
+      </div>
+      <div>
+        <h3>1. Cast on</h3>
+        <p>With white, cast on 9 stitches. The tip of the tie starts white, so the white edge runs around it.</p>
+        <h3>2. Rows 1 and 2</h3>
+        <p>Row 1: knit 3 white, join red and knit 3, slip 3 with the yarn in front. Row 2: join the second white ball, knit 3, purl 3 red, slip 3. From here, follow the row tracker.</p>
+        <h3>3. Grow the first tie</h3>
+        <p>Increase rows are on the right side: row 3, then every <span class="k" data-k="every"></span>, <span class="k" data-k="incN"></span> times. After the white 3, work kfb in the first red stitch, knit to the last red stitch, kfb in it, then slip 3. That adds 2 stitches. After row <span class="k" data-k="lastInc"></span> you have <span class="k" data-k="wideSts"></span>. Knit straight to the end of row <span class="k" data-k="T"></span>.</p>
+        <p>When the tracker says so, tie a short bit of scrap yarn around the middle stitch. These little flags show you later exactly where each motif goes.</p>
+        <h3>4. The hood</h3>
+        <p>Rows <span class="k" data-k="hoodR"></span>, all straight. After row <span class="k" data-k="half"></span>, clip the marker to the edge: this is the top of the head.</p>
+        <h3>5. Shrink the second tie</h3>
+        <p>Decrease rows are on the right side, every <span class="k" data-k="every"></span> from row <span class="k" data-k="firstDec"></span>. After the white 3: ssk with the first 2 red stitches, knit to the last 2 red stitches, k2tog, slip 3. That takes away 2 stitches.</p>
+        <h3>6. Bind off</h3>
+        <p>After row <span class="k" data-k="N"></span> you have 9 stitches. Bind them all off with white and weave in the ends on the purl side.</p>
+        <h3>7. Embroider</h3>
+        <p>Stitch on the rose, tulips and diamond bands with duplicate stitch. The embroidery section below has the list, positions and a checkbox for each.</p>
+        <h3>8. Sew the back</h3>
+        <p>Fold the hood at the marker, knit side out. The two white edges of the back lie side by side. Sew them together with mattress stitch from the fold down about <span class="k" data-k="seam"></span>. Try it on before you close the last few cm.</p>
+        <h3>9. Wash and block</h3>
+        <p>Soak in lukewarm water with a little wool wash, roll in a towel, dry flat. The stitches even out and the rose settles in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="embroidery">
+  <div class="wrap pat">
+    <div>
+      <h2>Embroidery</h2>
+      <p>Each white square on a chart covers one red knit stitch. Thread about 60 cm of white on the blunt needle and bring it up through the bottom of a red V. Slide the needle under both legs of the V above it, from right to left, then go back down exactly where you came up. You have covered one stitch.</p>
+      <p>Work one chart row at a time, starting at the bottom row of the motif. Count out from the middle stitch with the scrap yarn flag. Keep it relaxed: the white should sit like a knitted stitch, not pull. Weave the tails through red stitches on the purl side.</p>
+      <p>Hood: the roses sit on <span class="k" data-k="roses"></span>, centred. On both ties every tulip starts with its stem at the scrap yarn flag and grows toward the hood, so both ties hang the right way up when you wear it.</p>
+    </div>
+    <div>
+      <h3>Your checklist</h3>
+      <div id="emb"></div>
+      <p class="cap" id="embsum"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="skills">
+  <div class="wrap">
+    <h2>Videos for every technique</h2>
+    <p>Short and clear. Watch each one before you need it.</p>
+    <div class="vids">
+      <a class="vid" href="https://youtu.be/CA6ARull7Sg"><b>Long-tail cast on</b><span>For the 9 white stitches at the start. 5 minutes.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=6JZghMrHuBY"><b>The I-cord edge</b><span>Slipping the last 3 stitches purlwise with the yarn in front, the Sophie edge.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=q4XCrjxYDAQ"><b>Crossing two colours</b><span>How to twist red and white where they meet so there is no hole.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=tmOymzswPZA"><b>kfb increase</b><span>Knit front and back, for the first tie.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=avn4TcidPXA"><b>ssk and k2tog</b><span>The two decreases for the second tie.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=8q5Qx5NEzUU"><b>Duplicate stitch</b><span>In slow motion, for the rose and tulips.</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=wF2D5m-UFGI"><b>Mattress stitch</b><span>For sewing the back of the hood.</span></a>
+      <div class="vid"><b>Tangle tip</b><span>Each white ball only ever works at its own edge. Every few rows, let the work dangle so the balls untwist, small balls make this quick.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calculator">
+  <div class="wrap">
+    <h2>Calculator</h2>
+    <p>Change gauge or size and every stitch count, row number, tracker row and yarn amount on this page follows.</p>
+    <div class="calc">
+      <form id="form" autocomplete="off">
+        <div class="field"><label for="gs">Stitches per 10 cm</label><input type="number" id="gs" step="0.5" min="16" max="30"></div>
+        <div class="field"><label for="gr">Rows per 10 cm</label><input type="number" id="gr" step="0.5" min="20" max="44"></div>
+        <div class="field"><label for="depth">Hood depth, cm</label><input type="number" id="depth" step="0.5" min="16" max="34"></div>
+        <div class="field"><label for="hood">Face opening, chin over the head to chin, cm</label><input type="number" id="hood" step="1" min="44" max="80"></div>
+        <div class="field"><label for="tie">Each tie, cm</label><input type="number" id="tie" step="1" min="20" max="110"></div>
+        <div class="field"><label for="knot">Plain knot zone at the top of each tie, cm</label><input type="number" id="knot" step="1" min="0" max="40"></div>
+        <div class="field"><label for="ballM">Metres per 50 g ball</label><input type="number" id="ballM" step="1" min="50" max="400"></div>
+        <div class="field"><label for="lice">Add Norwegian lice dots, more embroidery</label><input type="checkbox" id="lice" class="cb"></div>
+        <div class="btns"><button type="button" id="reset">Back to pattern sizes</button></div>
+      </form>
+      <div>
+        <div class="res" id="res"></div>
+        <div class="warn" id="warn"></div>
+        <div class="scroll"><table id="plan"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="charts">
+  <div class="wrap">
+    <h2>Charts</h2>
+    <p>Each square is one knitted stitch, drawn in its real shape. Red stays red, white squares get duplicate stitch. Start at row 1, the bottom row.</p>
+    <div class="charts" id="chartgrid"></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Original design. Charts drawn from the traditional eight-petal Selbu rose and Bereg cross-stitch tulip shapes. Yarn amounts are estimates from the stitch count and include the embroidery.</div></footer>
+<script>
+const MOTIFS={"rose":["......X.....X.....X......","......XX....X....XX......","......XX....X....XX......","......XXX.......XXX......","......XXXX.....XXXX......","......XXXX.....XXXX......","......XXXXX...XXXXX......","......XXXXXX.XXXXXX......","XXXXXX.XXXXX.XXXXX.XXXXXX","XXXXXX.XXXXX.XXXXX.XXXXXX",".XXXXXX.XXXX.XXXX.XXXXXX.","..XXXXXX.XXX.XXX.XXXXXX..","..XXXXXX.XXX.XXX.XXXXXX..","...XXXXXX.XX.XX.XXXXXX...","....XXXXXX.X.X.XXXXXX....",".....XXXXXX...XXXXXX.....",".....XXXXXX...XXXXXX.....","XX..........X..........XX",".....XXXXXX...XXXXXX.....",".....XXXXXX...XXXXXX.....","....XXXXXX.X.X.XXXXXX....","...XXXXXX.XX.XX.XXXXXX...","..XXXXXX.XXX.XXX.XXXXXX..","..XXXXXX.XXX.XXX.XXXXXX..",".XXXXXX.XXXX.XXXX.XXXXXX.","XXXXXX.XXXXX.XXXXX.XXXXXX","XXXXXX.XXXXX.XXXXX.XXXXXX","......XXXXXX.XXXXXX......","......XXXXX...XXXXX......","......XXXX.....XXXX......","......XXXX.....XXXX......","......XXX.......XXX......","......XX....X....XX......","......XX....X....XX......","......X.....X.....X......"],"tulipL":["...........X...........","...........X...........","...........X...........","X.........XXX.........X",".X.....X..XXX..X.....X.",".XX....X.XXXXX.X....XX.",".XX....X.XXXXX.X....XX.","..XX.....XXXXX.....XX..",".XXX.....XXXXX.....XXX.",".XXX.....XXXXX.....XXX.","..XXX...XXXXXXX...XXX..","..XXX...XXXXXXX...XXX..","...XXX..XXXXXXX..XXX...","...XXX..XXXXXXX..XXX...","...XXX..XXXXXXX..XXX...","....XXX.XXXXXXX.XXX....","....XXXXXXX.XXXXXXX....","....XXXXXXX.XXXXXXX....","....XXXXXX...XXXXXX....","....XXXXX.....XXXXX....",".....XXXXX...XXXXX.....",".....XXXXX...XXXXX.....","......XXXXX.XXXXX......",".......XXXXXXXXX.......",".......XXXXXXXXX.......",".........XXXXX.........","......X....X....X......","......XX...X...XX......","......XX...X...XX......",".......XX..X..XX.......","..X.....XX.X.XX.....X..","..XX......XXX......XX..","..XX......XXX......XX..","...XX......X......XX...","...XXX.....X.....XXX...","....XXX....X....XXX....","....XXX....X....XXX....",".....XXX...X...XXX.....","......XXX..X..XXX......","......XXX..X..XXX......","........XX.X.XX........","..........XXX..........","...........X...........","...........X...........","...........X..........."],"tulipM":["X.......X.......X","X.......X.......X","X.......X.......X",".XX..X.XXX.X..XX.",".XX....XXX....XX.","..XX..XXXXX..XX..","..XX..XXXXX..XX..","..XX..XXXXX..XX..","...XX.XXXXX.XX...","...XX.XXXXX.XX...","...XXXXX.XXXXX...","...XXXX...XXXX...","....XXX...XXX....","....XXX...XXX....",".....XXX.XXX.....","......XXXXX......","........X........","........X........","........X........","..X.....X.....X..","..XX....X....XX..","..XX....X....XX..","...XX...X...XX...","...XXX..X..XXX...","...XXX..X..XXX...",".....XX.X.XX.....",".......XXX.......","........X........","........X........","........X........"],"tulipS":["X....X....X",".X...X...X.",".X...X...X.",".X..XXX..X.",".XX.XXX.XX.","..XXXXXXX..","..XXXXXXX..","..XXX.XXX..","...XXXXX...","...XXXXX...","....XXX....",".....X.....",".....X.....",".....X.....","..X..X..X..","..XX.X.XX..","....XXX....","....XXX....",".....X....."]};
+
+// Flat, single-layer engine. Rows are worked back and forth; odd rows are right-side (RS) rows.
+// Every row: knit 3 with the white of this edge (built-in I-cord), work the red body, slip 3 with yarn in front.
+// The white motifs are added afterwards with duplicate stitch. 0 = red, 1 = white (embroidered).
+const TIP = 3, CORD = 3, BAND_H = 5;
+const ORDER = ['tulipL', 'tulipM', 'tulipS'];
+const NAMES = { rose: 'Selbu rose', tulipL: 'Large tulip', tulipM: 'Medium tulip', tulipS: 'Small tulip', band: 'Diamond band' };
+const mod = (a, n) => ((a % n) + n) % n;
+function oddNear(x) { let n = Math.round(x); if (n % 2 === 0) n = x >= n ? n + 1 : n - 1; return n; }
+function bandColor(i, c) { const r = i - 2, a = Math.abs(c); return (mod(a + r, 4) === 0 || mod(a - r, 4) === 0) ? 1 : 0; }
+
+function buildPlan(p) {
+  const warn = [];
+  const roseW = MOTIFS.rose[0].length, roseH = MOTIFS.rose.length;
+  let Bf = oddNear(p.depth * p.gs / 10 - 3);
+  if (Bf < roseW + 6) { warn.push('Hood depth raised so the rose fits with a red frame.'); Bf = roseW + 6; }
+  let H = Math.round(p.hood * p.gr / 10); if (H % 2) H++;
+  if (H / 2 < roseH + 16) { warn.push('Hood length raised so the rose fits.'); H = 2 * (roseH + 16); }
+  const incN = (Bf - TIP) / 2;
+  let T = Math.max(Math.round(p.tie * p.gr / 10), 20);
+  if (T < 3 + 2 * incN) { T = 3 + 2 * incN; warn.push(`Ties lengthened to ${Math.round(T / p.gr * 10)} cm so the taper fits.`); }
+  const every = 2 * Math.max(1, Math.floor((T - 3) / (2 * incN))); // even, so increases stay on right-side rows
+  const N = 2 * T + H, half = T + H / 2;
+  const incRows = [], decRows = [];
+  for (let k = 0; k < incN; k++) incRows.push(3 + k * every);
+  for (let k = 0; k < incN; k++) decRows.push(N - 1 - k * every);
+  decRows.reverse();
+  const Bw = new Array(N + 2).fill(0);
+  let w = TIP, i = 0, d = 0;
+  for (let r = 1; r <= N; r++) {
+    if (i < incRows.length && incRows[i] === r) { w += 2; i++; }
+    if (r > T + H && d < decRows.length && decRows[d] === r) { w -= 2; d++; }
+    Bw[r] = w;
+  }
+  const lastInc = incRows[incRows.length - 1], firstDec = decRows[0];
+  // motif placements, rows are true knitted rows
+  const places = [];
+  const bandA = T + 3, bandB = N + 1 - (T + 3) - (BAND_H - 1);
+  places.push({ key: 'band', start: bandA, end: bandA + BAND_H - 1, part: 'Hood' }, { key: 'band', start: bandB, end: bandB + BAND_H - 1, part: 'Hood' });
+  const mc = Math.round(0.53 * H / 2);
+  let rs = Math.max(half - mc - Math.floor(roseH / 2), bandA + BAND_H + 6);
+  rs = Math.min(rs, half - roseH - 2);
+  places.push({ key: 'rose', start: rs, end: rs + roseH - 1, part: 'Hood, first ear' });
+  places.push({ key: 'rose', start: N + 1 - (rs + roseH - 1), end: N + 1 - rs, part: 'Hood, second ear' });
+  const K = Math.round(p.knot * p.gr / 10), gap = Math.max(4, Math.round(2 * p.gr / 10));
+  const fits = (key, a, b) => { const wd = MOTIFS[key][0].length + (key === 'tulipS' ? 2 : 4); for (let r = a; r <= b; r++) if (Bw[r] < wd || Bw[N + 1 - r] < wd) return false; return true; };
+  let end = T - K, idx = 0;
+  for (let guard = 0; guard < 40; guard++) {
+    let placed = false;
+    for (let j = idx; j < ORDER.length; j++) {
+      const h = MOTIFS[ORDER[j]].length, start = end - h + 1;
+      if (start < 4) continue;
+      if (fits(ORDER[j], start, end)) {
+        places.push({ key: ORDER[j], start, end, part: 'Tie A' });
+        places.push({ key: ORDER[j], start: N + 1 - end, end: N + 1 - start, part: 'Tie B', flip: true });
+        idx = Math.min(j + 1, 2); end = start - gap - 1; placed = true; break;
+      }
+    }
+    if (!placed) break;
+  }
+  if (!places.some(q => q.key.startsWith('tulip'))) warn.push('Ties too short for tulips: lengthen the ties or shorten the knot zone.');
+  places.sort((a, b) => a.start - b.start);
+  return { p, Bf, H, T, N, half, Bw, incN, every, incRows, decRows, lastInc, firstDec, places, K, warn };
+}
+
+function colorAt(P, r, c) {
+  const B = P.Bw[r], hw = (B - 1) / 2;
+  if (Math.abs(c) > hw) return 0;
+  let clear = false;
+  for (const q of P.places) {
+    if (q.key === 'band') { if (r >= q.start && r <= q.end && Math.abs(c) < hw - 1) return bandColor(q.flip ? q.end - r : r - q.start, c); continue; }
+    const g = MOTIFS[q.key], h = g.length, mw = (g[0].length - 1) / 2;
+    if (r >= q.start && r <= q.end && Math.abs(c) <= mw) {
+      const row = q.flip ? r - q.start : h - 1 - (r - q.start); // tie B tulips point back toward the hood
+      return g[row][c + mw] === 'X' ? 1 : 0;
+    }
+    if (r >= q.start - 3 && r <= q.end + 3 && Math.abs(c) <= mw + 2) clear = true;
+  }
+  if (P.p.lice && !clear && Math.abs(c) < hw - 1) {
+    const m = Math.abs(r - P.half - 0.5) - 0.5;
+    if ((mod(m, 8) === 0 && mod(c, 6) === 0) || (mod(m, 8) === 4 && mod(c, 6) === 3)) {
+      for (const q of P.places) if (q.key === 'band' && r >= q.start - 2 && r <= q.end + 2) return 0;
+      return 1;
+    }
+  }
+  return 0;
+}
+
+function bodyRow(P, r) { const B = P.Bw[r], hw = (B - 1) / 2, out = []; for (let c = -hw; c <= hw; c++) out.push(colorAt(P, r, c)); return out; }
+
+function sectionOf(P, r) {
+  if (r <= P.T) return { name: 'Tie A', local: r, total: P.T };
+  if (r <= P.T + P.H) return { name: 'Hood', local: r - P.T, total: P.H };
+  return { name: 'Tie B', local: r - P.T - P.H, total: P.T };
+}
+
+function rowInfo(P, r) {
+  const B = P.Bw[r], prev = r > 1 ? P.Bw[r - 1] : TIP, rs = r % 2 === 1;
+  const action = B > prev ? 'inc' : B < prev ? 'dec' : 'plain';
+  const steps = [{ kind: 'cord', n: 3, text: 'knit 3 with the white at this edge' }];
+  const verb = rs ? 'knit' : 'purl';
+  if (action === 'inc') steps.push({ kind: 'sp', lab: 'kfb' }, { kind: 'red', n: prev - 2, verb }, { kind: 'sp', lab: 'kfb' });
+  else if (action === 'dec') steps.push({ kind: 'sp', lab: 'ssk' }, { kind: 'red', n: prev - 4, verb }, { kind: 'sp', lab: 'k2tog' });
+  else steps.push({ kind: 'red', n: B, verb });
+  steps.push({ kind: 'slip', n: 3 });
+  const starts = P.places.filter(q => q.start === r || (q.flip && q.end === r && false));
+  const marks = P.places.filter(q => (q.flip ? q.end === r : q.start === r));
+  const notes = [];
+  if (r === 1) notes.push('Before this row: cast on 9 stitches with white. On this row, join red after the first 3 white stitches.');
+  if (r === 2) notes.push('Join the second white ball at this edge for its first 3 stitches.');
+  if (r === P.T + 1) notes.push('The hood starts here.');
+  if (r === P.half) notes.push('Halfway! After this row, clip a marker to the edge: this is the top of the head.');
+  if (r === P.T + P.H + 1) notes.push('Tie B starts here.');
+  if (r === P.N) notes.push('Last row. Then bind off all 9 stitches with white.');
+  for (const q of marks) notes.push(`Flag the middle stitch with a bit of scrap yarn: row 1 of the ${NAMES[q.key]} chart (${q.part}) goes here.`);
+  return { r, rs, sec: sectionOf(P, r), B, sts: B + 6, action, steps, notes, body: bodyRow(P, r) };
+}
+
+function yarn(P) {
+  const k = 4.2 * 10 / P.p.gs; let red = 0, cord = 0, emb = 0;
+  for (let r = 1; r <= P.N; r++) { red += P.Bw[r]; cord += 3; emb += bodyRow(P, r).filter(v => v === 1).length; }
+  cord += 18; // cast-on and bind-off
+  const rm = Math.ceil(red * k / 100 * 1.1), wm = Math.ceil((cord * k + emb * k * 1.4) / 100 * 1.1);
+  return { metres: [rm, wm], balls: [Math.ceil(rm / P.p.ballM), Math.ceil(wm / P.p.ballM)], emb, body: red };
+}
+
+if (typeof module !== 'undefined') module.exports = { buildPlan, rowInfo, colorAt, bodyRow, yarn, MOTIFS, NAMES, bandColor };
+
+{
+const DEF = { gs: 22, gr: 30, depth: 24, hood: 64, tie: 60, knot: 15, ballM: 91, lice: false };
+const LIM = { gs: [16, 30], gr: [20, 44], depth: [16, 34], hood: [44, 80], tie: [20, 110], knot: [0, 40], ballM: [50, 400] };
+const KEY = 'roseTulipHood.flat.v1';
+const $ = id => document.getElementById(id);
+const RGB = { 0: [176, 24, 44], 1: [251, 247, 240] };
+let st = { s: { ...DEF }, row: 1, done: {} };
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.s) st = { s: { ...DEF, ...j.s }, row: +j.row || 1, done: j.done || {} }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let P, Y, img;
+const cm = x => (Math.round(x * 10) / 10) + ' cm';
+const ink = () => getComputedStyle(document.body).color;
+const span = (a, b) => a === b ? `${a}` : `${a} to ${b}`;
+
+function setup(cv, W, H) {
+  const d = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = false; return g;
+}
+
+function makeImg() { // whole hood laid flat, white I-cord on both edges, white cast-on and bind-off tips
+  const hm = P.Bf + 6, W = P.N + 4;
+  const c = document.createElement('canvas'); c.width = W; c.height = hm;
+  const g = c.getContext('2d'), im = g.createImageData(W, hm), d = im.data;
+  const put = (x, y, v) => { const o = (y * W + x) * 4, col = RGB[v]; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255; };
+  for (let r = 1; r <= P.N; r++) {
+    const seq = [1, 1, 0].concat(bodyRow(P, r), [0, 1, 1]), top = Math.floor((hm - seq.length) / 2);
+    seq.forEach((v, k) => put(r + 1, top + k, v));
+    if (r === 1 || r === P.N) for (const x of (r === 1 ? [0, 1] : [W - 1, W - 2])) for (let k = 1; k < seq.length - 1; k++) put(x, top + k, 1);
+  }
+  g.putImageData(im, 0, 0); return c;
+}
+
+function drawMap() {
+  const cv = $('map1'), W = cv.clientWidth; if (!W) return;
+  const a = W / (P.N + 4), H = Math.max(40, Math.round((P.Bf + 6) * a * st.s.gr / st.s.gs));
+  const g = setup(cv, W, H);
+  g.drawImage(img, 0, 0, P.N + 4, P.Bf + 6, 0, 0, W, H);
+  const x = (st.row + 1.5) * a;
+  g.fillStyle = '#1f1416'; g.fillRect(x - 2.5, 0, 5, H);
+  g.fillStyle = '#ffd84a'; g.fillRect(x - 1, 0, 2, H);
+  const wide = W > 600;
+  const parts = [['Tie A' + (wide ? ', ' + P.T + ' rows' : ''), P.T], [wide ? 'Hood, ' + P.H + ' rows, top of the head in the middle' : 'Hood', P.H], ['Tie B' + (wide ? ', ' + P.T + ' rows' : ''), P.T]];
+  $('maplab').innerHTML = parts.map(([t, n]) => `<div style="width:${n / (P.N + 4) * 100}%">${t}</div>`).join('');
+}
+
+function drawZoom() {
+  const cv = $('z1'), W = cv.clientWidth; if (!W) return;
+  const rows = 25, cols = P.Bf + 6, cw = Math.max(4, Math.min(14, Math.floor(W / cols))), ch = Math.max(3, Math.round(cw * st.s.gs / st.s.gr));
+  const H = rows * ch, g = setup(cv, W, H), x0 = Math.floor((W - cols * cw) / 2), cc = (cols - 1) / 2;
+  for (let k = 0; k < rows; k++) {
+    const r = st.row + 12 - k; if (r < 1 || r > P.N) continue;
+    const seq = [1, 1, 1].concat(bodyRow(P, r), [1, 1, 1]), hw = (seq.length - 1) / 2;
+    g.globalAlpha = r < st.row ? 0.4 : 1;
+    seq.forEach((v, i) => {
+      const cord = i < 3 || i >= seq.length - 3;
+      g.fillStyle = v ? (cord ? '#ffffff' : '#f3d9dc') : '#b0182c';
+      g.fillRect(x0 + (cc - hw + i) * cw, k * ch, cw, ch);
+      if (cw >= 6) { g.strokeStyle = 'rgba(0,0,0,.15)'; g.strokeRect(x0 + (cc - hw + i) * cw + .5, k * ch + .5, cw - 1, ch - 1); }
+    });
+  }
+  g.globalAlpha = 1; g.strokeStyle = ink(); g.lineWidth = 2;
+  g.strokeRect(x0 - 2, 12 * ch - 1, cols * cw + 4, ch + 2);
+}
+
+function chips(info) {
+  return info.steps.map(s => {
+    if (s.kind === 'cord') return `<span class="c w">W knit 3</span>`;
+    if (s.kind === 'sp') return `<span class="c r">${s.lab}</span>`;
+    if (s.kind === 'red') return `<span class="c r">R ${s.verb} ${s.n}</span>`;
+    return `<span class="c sl">slip 3</span>`;
+  }).join('');
+}
+
+function words(info) {
+  const r = info.r, red = info.steps.filter(s => s.kind !== 'cord' && s.kind !== 'slip');
+  const redTxt = red.map(s => s.kind === 'sp' ? s.lab : `${s.verb} ${s.n}`).join(', ');
+  let a = 'Knit 3 with the white at this edge.';
+  if (r === 1) a = 'Knit 3 with white (the yarn you cast on with).';
+  if (r === 2) a = 'Join your second white ball and knit 3 with it.';
+  const join = r === 1 ? 'Join red and ' : 'Cross the red under the white, then with red ';
+  const body = red.length === 1 ? `${red[0].verb} ${red[0].n}` : redTxt;
+  return `${a} ${join}${body}. Slip the last 3 purlwise with the yarn in front. Turn.`;
+}
+
+function renderTracker() {
+  const info = rowInfo(P, st.row);
+  $('rnum').textContent = st.row;
+  $('rof').textContent = `of ${P.N} rows`;
+  $('rsec').textContent = `${info.sec.name}, row ${info.sec.local} of ${info.sec.total}. ${info.rs ? 'Right side: the smooth knit side faces you.' : 'Wrong side: the bumpy purl side faces you.'}`;
+  $('rbar').style.width = ((st.row - 1) / P.N * 100) + '%';
+  const tags = [[{ inc: 'Increase row, 2 more stitches', dec: 'Decrease row, 2 fewer stitches', plain: info.rs ? 'Knit row' : 'Purl row' }[info.action], info.action !== 'plain'], [`${info.sts} stitches after this row`, false]];
+  $('rtags').innerHTML = tags.map(([t, on]) => `<span class="tag${on ? ' act' : ''}">${t}</span>`).join('');
+  $('n1').innerHTML = chips(info);
+  $('w1').textContent = words(info);
+  $('rnotes').innerHTML = info.notes.map(n => `<li>${n}</li>`).join('');
+  $('jumpto').max = P.N; $('jumpto').placeholder = 'Row';
+  drawZoom(); drawMap(); save();
+}
+
+function embList() {
+  const list = P.places.map((q, i) => ({ id: `${q.key}-${q.start}`, q }));
+  $('emb').innerHTML = list.map(({ id, q }) => {
+    const dir = q.key.startsWith('tulip') ? ', stem at the flag, flower toward the hood' : '';
+    return `<label class="chk"><input type="checkbox" data-id="${id}"${st.done[id] ? ' checked' : ''}><span><b>${NAMES[q.key]}</b>, ${q.part}: rows ${span(q.start, q.end)}, centred on the middle stitch${dir}.</span></label>`;
+  }).join('') + (st.s.lice ? `<label class="chk"><input type="checkbox" data-id="lice"${st.done.lice ? ' checked' : ''}><span><b>Lice dots</b>: single white stitches every 6 stitches, every 4 rows, staggered, kept 2 stitches away from the motifs and edges.</span></label>` : '');
+  const n = list.length + (st.s.lice ? 1 : 0), d = Object.keys(st.done).filter(k => st.done[k] && (k === 'lice' ? st.s.lice : list.some(x => x.id === k))).length;
+  $('embsum').textContent = `${d} of ${n} done. About ${Y.emb} white stitches to embroider in total.`;
+}
+
+function renderCalc() {
+  const s = st.s;
+  const res = [
+    [(P.Bf + 6) + ' sts', `at the widest, ${P.Bf} red plus 3 white at each edge`],
+    ['9 sts', 'cast on in white'],
+    [`every ${P.every}`, `rows, ${P.incN} increases on tie A`],
+    [P.N + ' rows', `${P.T} + ${P.H} + ${P.T}`],
+    [cm((P.Bf + 3) / s.gs * 10), 'hood depth'],
+    [`${Y.balls[0]} + ${Y.balls[1]}`, `balls, about ${Y.metres[0]} m red and ${Y.metres[1]} m white`]
+  ];
+  $('res').innerHTML = res.map(([b, t]) => `<div><div class="big">${b}</div><span>${t}</span></div>`).join('');
+  $('warn').textContent = P.warn.join(' ');
+  const tA = P.places.filter(q => q.part === 'Tie A').map(q => `${NAMES[q.key].toLowerCase()} ${span(q.start, q.end)}`).join(', ') || 'none';
+  const tB = P.places.filter(q => q.part === 'Tie B').map(q => `${NAMES[q.key].toLowerCase()} ${span(q.start, q.end)}`).join(', ') || 'none';
+  const ro = P.places.filter(q => q.key === 'rose'), bd = P.places.filter(q => q.key === 'band');
+  const rows = [
+    ['Cast on', 'before row 1', '9', '9 stitches in white'],
+    ['Tie A grows', span(1, P.lastInc), `9 to ${P.Bf + 6}`, `2 more stitches every ${P.every} rows. Tulips: ${tA}`],
+    ['Tie A, knot zone', span(P.lastInc + 1, P.T), `${P.Bf + 6}`, 'Straight'],
+    ['Hood', span(P.T + 1, P.T + P.H), `${P.Bf + 6}`, `Bands ${span(bd[0].start, bd[0].end)} and ${span(bd[1].start, bd[1].end)}, roses ${span(ro[0].start, ro[0].end)} and ${span(ro[1].start, ro[1].end)}, top of the head after row ${P.half}`],
+    ['Tie B, knot zone', span(P.T + P.H + 1, P.firstDec - 1), `${P.Bf + 6}`, 'Straight'],
+    ['Tie B shrinks', span(P.firstDec, P.N), `${P.Bf + 6} to 9`, `2 fewer stitches every ${P.every} rows. Tulips: ${tB}`],
+    ['Bind off', 'after ' + P.N, '9', 'All 9 stitches in white']
+  ];
+  $('plan').innerHTML = '<thead><tr><th>Part</th><th>Rows</th><th>Sts</th><th>What happens</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('') + '</tbody>';
+  for (const k in s) { const el = $(k); if (!el || document.activeElement === el) continue; if (el.type === 'checkbox') el.checked = !!s[k]; else el.value = s[k]; }
+}
+
+function renderPattern() {
+  const s = st.s, ro = P.places.filter(q => q.key === 'rose');
+  const edge = Math.ceil(P.N / 2 * 3 * 4.2 * 10 / s.gs / 100 * 1.15 + 1);
+  const v = {
+    yarnR: `${Y.metres[0]} m (${Y.balls[0]} balls)`, yarnW: `${Y.metres[1]} m (${Y.balls[1]} balls)`, edgeM: `${edge} m`,
+    gauge: `${s.gs} stitches and ${s.gr} rows = 10 cm`, depthCm: cm((P.Bf + 3) / s.gs * 10), hoodCm: cm(P.H / s.gr * 10),
+    tieCm: cm(P.T / s.gr * 10), totalCm: cm(P.N / s.gr * 10), every: `${P.every} rows`, incN: P.incN, lastInc: P.lastInc,
+    wideSts: `${P.Bf + 6} stitches`, T: P.T, hoodR: span(P.T + 1, P.T + P.H), half: P.half, firstDec: P.firstDec, N: P.N,
+    seam: Math.round(0.75 * P.H / 2 / s.gr * 10) + ' cm', roses: `rows ${span(ro[0].start, ro[0].end)} and ${span(ro[1].start, ro[1].end)}`
+  };
+  document.querySelectorAll('[data-k]').forEach(e => { e.textContent = v[e.dataset.k]; });
+  $('figs').innerHTML = [[`${P.Bf + 6}`, 'stitches at the widest'], [`${P.N}`, 'rows tip to tip'], [`${Y.balls[0]} + ${Y.balls[1]}`, 'balls red and white']]
+    .map(([b, t]) => `<div class="fig1"><div class="big">${b}</div><span>${t}</span></div>`).join('');
+}
+
+function drawCharts() {
+  const band = []; for (let i = 4; i >= 0; i--) { let row = ''; for (let c = -10; c <= 10; c++) row += bandColor(i, c) ? 'X' : '.'; band.push(row); }
+  const list = [['rose', MOTIFS.rose, 'Over each ear'], ['tulipL', MOTIFS.tulipL, 'Widest part of each tie'], ['tulipM', MOTIFS.tulipM, 'Middle of each tie'], ['tulipS', MOTIFS.tulipS, 'Near the tips'], ['band', band, 'Where hood meets tie, repeat outward from the middle stitch']];
+  $('chartgrid').innerHTML = list.map(([k, g, t]) => `<figure style="margin:0"><h3>${NAMES[k]}</h3><div class="chart"><canvas id="ch-${k}"></canvas></div><div class="cap">${g[0].length} stitches wide, ${g.length} rows. ${t}.</div></figure>`).join('');
+  const col = ink();
+  for (const [k, g] of list) {
+    const cv = $('ch-' + k), cw = 12, ch = Math.max(6, Math.round(cw * st.s.gs / st.s.gr)), w = g[0].length * cw + 30, h = g.length * ch + 2, x = setup(cv, w, h);
+    cv.style.width = w + 'px';
+    g.forEach((row, ri) => [...row].forEach((c, ci) => { x.fillStyle = c === 'X' ? '#fbf7f0' : '#b0182c'; x.fillRect(ci * cw, ri * ch, cw, ch); x.strokeStyle = 'rgba(0,0,0,.18)'; x.strokeRect(ci * cw + .5, ri * ch + .5, cw - 1, ch - 1); }));
+    x.fillStyle = col; x.font = '12px Inter, sans-serif'; x.textBaseline = 'middle';
+    g.forEach((row, ri) => { const n = g.length - ri; if (n === 1 || n % 5 === 0) x.fillText(String(n), g[0].length * cw + 6, ri * ch + ch / 2); });
+  }
+}
+
+function rebuild() {
+  P = buildPlan(st.s); Y = yarn(P);
+  st.row = Math.min(Math.max(1, st.row), P.N);
+  img = makeImg(); renderPattern(); renderCalc(); embList(); renderTracker(); drawCharts();
+}
+function go(r) { st.row = Math.min(Math.max(1, Math.round(r)), P.N); renderTracker(); }
+
+$('next').addEventListener('click', () => go(st.row + 1));
+$('prev').addEventListener('click', () => go(st.row - 1));
+$('go').addEventListener('click', () => { const v = +$('jumpto').value; if (v) go(v); });
+$('jumpto').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = +$('jumpto').value; if (v) go(v); } });
+$('copy').addEventListener('click', async () => {
+  const info = rowInfo(P, st.row);
+  try { await navigator.clipboard.writeText(`Row ${st.row} of ${P.N}: ${words(info)} ${info.sts} stitches.`); $('copied').textContent = 'Row copied.'; }
+  catch (e) { $('copied').textContent = 'Copy is blocked here, select the text instead.'; }
+});
+$('map1').addEventListener('click', e => { const b = $('map1').getBoundingClientRect(); go(Math.floor((e.clientX - b.left) / b.width * (P.N + 4)) - 1); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') go(st.row + 1);
+  if (e.key === 'ArrowLeft') go(st.row - 1);
+});
+$('form').addEventListener('input', e => {
+  const k = e.target.id;
+  if (k === 'lice') { st.s.lice = e.target.checked; rebuild(); return; }
+  const v = parseFloat(e.target.value);
+  if (!(k in LIM) || !isFinite(v) || v < LIM[k][0] || v > LIM[k][1]) return;
+  st.s[k] = v; rebuild();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { st.s = { ...DEF }; rebuild(); });
+$('emb').addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; st.done[id] = e.target.checked; save(); embList(); });
+
+const ro = new ResizeObserver(() => { drawMap(); drawZoom(); });
+ro.observe($('map1')); ro.observe($('z1'));
+const mo = new MutationObserver(() => { drawCharts(); renderTracker(); });
+mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+rebuild();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+}
+
+</script>
+</body>
+</html>

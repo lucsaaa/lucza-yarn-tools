@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucza yarn tools</title>
+<meta name="description" content="Three small web tools for knitting and crochet: a row checker and two folk motif patterns with a row tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,620;1,9..144,500&display=swap">
+<style>
+:root{--oat:#efe6d4;--paper:#fbf7ee;--line:#d6c8ad;--ink:#1e1a2a;--soft:#564f63;--blue:#2340ff;--plum:#6e2b60;--red:#b0182c;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--oat);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.3em}
+h1{font:620 clamp(44px,9vw,92px)/.98 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:44px 0 16px}
+h1 em{color:var(--plum);font-weight:500}
+.lede{max-width:34em;color:var(--soft);font-size:19px;margin:0 0 40px}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li a{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+li svg{width:120px;height:84px;display:block}
+li b{display:block;font:620 clamp(24px,3.4vw,34px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin-bottom:6px}
+li span{color:var(--soft)}
+li i{font-style:normal;font-weight:700;color:var(--blue);white-space:nowrap}
+li a:hover b{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+footer{margin-top:36px;color:var(--soft);font-size:15px}
+footer a{color:var(--blue)}
+@media(max-width:640px){li a{grid-template-columns:84px 1fr;gap:16px}li svg{width:84px;height:60px}li i{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2Z" fill="#6e2b60" transform="translate(1.6 1.4)"/><path d="M12 3.5 22 20.5H2Z" fill="#2340ff"/></svg>LUCZA</div>
+  <h1>Yarn <em>tools</em></h1>
+  <p class="lede">Three small web pages for knitting and crochet. They work on a phone next to your project, and your place is saved in the browser.</p>
+  <ul>
+    <li><a href="where-did-my-stitch-go/">
+      <svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" rx="10" fill="#fbf7ee"/><g stroke="#1e1a2a" stroke-width="2.4" stroke-linecap="round"><path d="M24 24v38M16 24h16M19 47l10-6M48 24v38M40 24h16M43 47l10-6M96 24v38M88 24h16M91 47l10-6"/></g><rect x="60" y="16" width="24" height="54" rx="7" fill="none" stroke="#6e2b60" stroke-width="2.4" stroke-dasharray="5 4"/></svg>
+      <div><b>Where Did My Stitch Go?</b><span>Flat crochet and the count is off by one. It shows which part of the row to check first, before you unravel anything.</span></div><i>Open the tool</i></a></li>
+    <li><a href="star-tulip-scarf/">
+      <svg viewBox="0 0 120 84" aria-hidden="true"><path d="M4 42 34 18h52l30 24-30 24H34Z" fill="#b0182c" stroke="#fbf7f0" stroke-width="5" stroke-linejoin="round"/><path d="m60 24 5 11 11-5-5 11 11 1-11 1 5 11-11-5-5 11-5-11-11 5 5-11-11-1 11-1-5-11 11 5Z" fill="#fbf7f0"/></svg>
+      <div><b>Star &amp; Tulip Scarf</b><span>A red and white neck scarf with a Selbu star and Hungarian Bereg tulips in garter mosaic. Row tracker, charts and a gauge calculator.</span></div><i>Open the pattern</i></a></li>
+    <li><a href="rose-tulip-hood/">
+      <svg viewBox="0 0 120 84" aria-hidden="true"><path d="M60 8c24 0 34 18 34 40v28H78V50c0-14-6-24-18-24S42 36 42 50v26H26V48C26 26 36 8 60 8Z" fill="#b0182c" stroke="#fbf7f0" stroke-width="5" stroke-linejoin="round"/><g fill="#fbf7f0"><path d="m34 44 3 5 5-1-2 5 2 5-5-1-3 5-3-5-5 1 2-5-2-5 5 1ZM86 44l3 5 5-1-2 5 2 5-5-1-3 5-3-5-5 1 2-5-2-5 5 1Z"/></g></svg>
+      <div><b>Rose &amp; Tulip Hood</b><span>One flat piece with a white cord edge, then a rose over each ear and tulips down the ties, stitched on at the end. Beginner friendly.</span></div><i>Open the pattern</i></a></li>
+  </ul>
+  <footer>The handmade things live at <a href="https://www.etsy.com/shop/LuczaDesign">LuczaDesign on Etsy</a>. The code is on <a href="https://github.com/lucsaaa/lucza-yarn-tools">GitHub</a>.</footer>
+</main>
+</body>
+</html>
